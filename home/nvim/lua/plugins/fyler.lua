@@ -1,27 +1,24 @@
 ---@type LazyPluginSpec
 return {
   "A7Lavinraj/fyler.nvim",
-  dependencies = { "nvim-mini/mini.icons" },
-  opts = {},
+  dependencies = { "nvim-tree/nvim-web-devicons" },
+  opts = {
+    extensions = {
+      git = { enabled = true, inline = false },
+    },
+    integrations = {
+      icon = "nvim_web_devicons",
+    },
+    ui = {
+      hidden_items = {},
+      indent_guides = true,
+    },
+  },
   keys = {
     {
       "<leader>e",
       function()
-        -- Focus existing Fyler window if available
-        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
-          local cfg = vim.api.nvim_win_get_config(win)
-          if cfg.relative ~= "" then -- floating window
-            local buf = vim.api.nvim_win_get_buf(win)
-            local name = vim.api.nvim_buf_get_name(buf)
-            if name:match("fyler") then
-              vim.api.nvim_set_current_win(win)
-              return
-            end
-          end
-        end
-
-        -- No existing floating window, open a new one
-        require("fyler").open({ kind = "float" })
+        require("fyler").open({ kind = "floating" })
       end,
       desc = "Open Fyler View",
     },
