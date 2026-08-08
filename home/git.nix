@@ -38,7 +38,7 @@
     enable = true;
     settings = {
       git = {
-        pagers = [ { pager = "delta --paging=never"; } ];
+        diffRenderers = [ { command = "delta --paging=never"; } ];
       };
       gui = {
         border = "single";
