@@ -10,9 +10,6 @@
     colmena = {
       url = "github:zhaofengli/colmena";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-compat.follows = "";
-      inputs.flake-utils.follows = "flake-utils";
-      inputs.nix-github-actions.follows = "";
       inputs.stable.follows = "nixpkgs";
     };
     danbooru_img_bot = {
@@ -110,7 +107,7 @@
             (opentofu.withPlugins (
               ps: with ps; [
                 cloudflare_cloudflare
-                trozz_pocketid
+                pocket-id_pocketid
                 carlpett_sops
               ]
             ))
@@ -175,16 +172,6 @@
           };
         };
 
-        "tyo0" = {
-          imports = [ ./hosts/tyo0 ];
-          deployment = {
-            tags = [
-              "proxy"
-              "dn42"
-            ];
-            targetHost = "tyo0.ny4.dev";
-          };
-        };
         # keep-sorted end
       };
     };

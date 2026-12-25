@@ -2,9 +2,8 @@ keys:
   - &dust age129yyxyz686qj88ce5v77ahelqqwt6zz94mzzls0ny4hq76psrd9qhc79kq
 
   # ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub
-  - &lax0 age1uy7gjr68yc375fyd4z02p480hmuupjhauayr385m0xqyef9lypyqfyu3ev
+  - &lax0 age140g4sa82jpejcqe9lqm5kzq79jklu6zpya20kjtctp6umdyjkens7d684p
   - &pek0 age174knn6hjtukp32ymcdvjwj6x0j54g7yw02dqfjmua3fkyltwcqrsxccjdk
-  - &tyo0 age18m5hmpyfr68a6a7lqyf7ukt7gpfcgyvts8agz76vtylv9kv40yeqzuw0gv
 creation_rules:
   # per host
   - path_regex: ^hosts/dust/secrets.yaml$
@@ -16,11 +15,6 @@ creation_rules:
       - age:
           - *dust
           - *pek0
-  - path_regex: ^hosts/tyo0/secrets.yaml$
-    key_groups:
-      - age:
-          - *dust
-          - *tyo0
   - path_regex: ^hosts/lax0/secrets.yaml$
     key_groups:
       - age:
@@ -38,7 +32,6 @@ creation_rules:
       - age:
           - *dust
           - *lax0
-          - *tyo0
   - path_regex: ^profiles/restic/secrets.yaml$
     key_groups:
       - age:

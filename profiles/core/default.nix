@@ -55,7 +55,7 @@
 
   # keep-sorted start block=yes newline_separated=yes
   boot = {
-    initrd.systemd.enable = true;
+    # initrd.systemd.enable = true;
     kernelPackages = pkgs.linuxPackages_latest;
   };
 

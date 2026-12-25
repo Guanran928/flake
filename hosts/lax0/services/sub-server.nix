@@ -28,7 +28,6 @@
             {
               body = ''
                 vless://{{.Req.URL.Query.Get "token"}}@lax0.ny4.dev:27253/?type=tcp&encryption=none&flow=xtls-rprx-vision&security=tls#Los%20Angeles
-                vless://{{.Req.URL.Query.Get "token"}}@tyo0.ny4.dev:27253/?type=tcp&encryption=none&flow=xtls-rprx-vision&security=tls#Tokyo
               '';
               handler = "static_response";
             }

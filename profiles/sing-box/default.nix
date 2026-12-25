@@ -67,13 +67,13 @@ in
             type = "selector";
             tag = "select";
             outbounds = endpoints ++ [ "direct" ];
-            default = "tyo0";
+            default = "lax0";
           }
           {
             type = "selector";
             tag = "dn42";
             outbounds = endpoints_dn42;
-            default = "tyo0";
+            default = "lax0";
           }
           {
             type = "direct";
@@ -102,10 +102,6 @@ in
             ip_cidr = [ "fd00::/8" ];
             outbound = "dn42";
           }
-          {
-            rule_set = [ "geosite-reddit" ];
-            outbound = "tyo0"; # the only accessible node
-          }
         ];
 
         rule_set = [
@@ -127,12 +123,6 @@ in
             type = "local";
             format = "binary";
             path = "${pkgs.sing-geosite}/share/sing-box/rule-set/geosite-private.srs";
-          }
-          {
-            tag = "geosite-reddit";
-            type = "local";
-            format = "binary";
-            path = "${pkgs.sing-geosite}/share/sing-box/rule-set/geosite-reddit.srs";
           }
           # keep-sorted end
         ];

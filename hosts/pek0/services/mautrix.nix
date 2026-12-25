@@ -1,6 +1,16 @@
-{ config, ports, ... }: {
+{
+  config,
+  ports,
+  pkgs,
+  ...
+}:
+{
   services.mautrix-telegram = {
     enable = true;
+
+    # https://github.com/NixOS/nixpkgs/pull/608445
+    package = pkgs.mautrix-telegram.overrideAttrs (_final: _prev: { dontCheckPythonMetadata = true; });
+
     environmentFile = config.sops.secrets."mautrix-telegram/environment".path;
     registerToSynapse = false;
 

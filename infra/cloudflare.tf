@@ -38,13 +38,11 @@ resource "cloudflare_zero_trust_tunnel_cloudflared" "pek0" {
 
 locals {
   a_records = {
-    "lax0" = "154.17.237.246"
-    "tyo0" = "178.239.126.230"
+    "lax0" = "88.135.154.208"
   }
 
   aaaa_records = {
-    "lax0" = "2605:52c0:1:ca6:1014:f5ff:fe0c:513f"
-    "tyo0" = "2602:fd6f:1f:6a7::121"
+    "lax0" = "2402:1920:fc:291::2"
   }
 
   cname_records = {
@@ -54,13 +52,14 @@ locals {
 
   cname_records_proxied = {
     # keep-sorted start
-    "@"       = "tyo0.ny4.dev"
-    "bird-lg" = "tyo0.ny4.dev"
-    "cinny"   = "tyo0.ny4.dev"
-    "element" = "tyo0.ny4.dev"
-    "ip"      = "tyo0.ny4.dev"
-    "sub"     = "tyo0.ny4.dev"
-    "www"     = "tyo0.ny4.dev"
+    "@"       = "lax0.ny4.dev"
+    "bird-lg" = "lax0.ny4.dev"
+    "cinny"   = "lax0.ny4.dev"
+    "element" = "lax0.ny4.dev"
+    "ip"      = "lax0.ny4.dev"
+    "prom"    = "lax0.ny4.dev"
+    "sub"     = "lax0.ny4.dev"
+    "www"     = "lax0.ny4.dev"
     # keep-sorted end
 
     # keep-sorted start
@@ -74,7 +73,6 @@ locals {
     "vault"    = "pek0.ny4.dev"
     # keep-sorted end
 
-    "prom" = "lax0.ny4.dev"
     "pek0" = "${cloudflare_zero_trust_tunnel_cloudflared.pek0.id}.cfargotunnel.com"
   }
 
@@ -88,7 +86,7 @@ locals {
 resource "cloudflare_dns_record" "a_records" {
   for_each = local.a_records
 
-  name    = each.key
+  name    = "${each.key}.ny4.dev"
   content = each.value
   proxied = false
   ttl     = 1
@@ -99,7 +97,7 @@ resource "cloudflare_dns_record" "a_records" {
 resource "cloudflare_dns_record" "aaaa_records" {
   for_each = local.aaaa_records
 
-  name    = each.key
+  name    = "${each.key}.ny4.dev"
   content = each.value
   proxied = false
   ttl     = 1
@@ -110,7 +108,7 @@ resource "cloudflare_dns_record" "aaaa_records" {
 resource "cloudflare_dns_record" "cname_records" {
   for_each = local.cname_records
 
-  name    = each.key == "@" ? "ny4.dev" : each.key
+  name    = each.key == "@" ? "ny4.dev" : "${each.key}.ny4.dev"
   content = each.value
   proxied = false
   ttl     = 1
@@ -121,7 +119,7 @@ resource "cloudflare_dns_record" "cname_records" {
 resource "cloudflare_dns_record" "cname_records_proxied" {
   for_each = local.cname_records_proxied
 
-  name    = each.key == "@" ? "ny4.dev" : each.key
+  name    = each.key == "@" ? "ny4.dev" : "${each.key}.ny4.dev"
   content = each.value
   proxied = true
   ttl     = 1
@@ -132,7 +130,7 @@ resource "cloudflare_dns_record" "cname_records_proxied" {
 resource "cloudflare_dns_record" "txt_records" {
   for_each = local.txt_records
 
-  name    = each.key == "@" ? "ny4.dev" : each.key
+  name    = each.key == "@" ? "ny4.dev" : "${each.key}.ny4.dev"
   content = "\"${each.value}\""
   proxied = false
   ttl     = 1

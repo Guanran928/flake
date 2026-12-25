@@ -1,20 +1,35 @@
-{ modulesPath, ... }: {
+{ lib, modulesPath, ... }: {
   imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
 
-  boot.loader.grub.device = "/dev/vda";
-
-  boot.initrd = {
-    availableKernelModules = [
+  boot = {
+    initrd.availableKernelModules = [
       "ata_piix"
       "uhci_hcd"
-      "xen_blkfront"
-      "vmw_pvscsi"
+      "virtio_pci"
+      "virtio_scsi"
+      "sd_mod"
+      "sr_mod"
     ];
-    kernelModules = [ "nvme" ];
+    kernelModules = [ "kvm-intel" ];
   };
 
-  fileSystems."/" = {
-    device = "/dev/vda1";
-    fsType = "ext4";
+  boot.loader.grub = {
+    devices = [ "/dev/sda" ];
+    efiSupport = true;
+    efiInstallAsRemovable = true;
   };
+
+  networking = {
+    useNetworkd = true;
+    useDHCP = false;
+  };
+
+  services.resolved.enable = true;
+
+  services.cloud-init = {
+    enable = true;
+    network.enable = true;
+  };
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

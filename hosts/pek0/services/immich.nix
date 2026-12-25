@@ -1,17 +1,35 @@
-{ config, lib, ... }: {
+{
+  config,
+  lib,
+  data,
+  ...
+}:
+{
   services.immich = {
     enable = true;
-    # TODO: expose the config
-    environment.IMMICH_CONFIG_FILE = config.sops.secrets."immich/config".path;
+    settings = {
+      newVersionCheck = {
+        enabled = false;
+      };
+      oauth = {
+        enabled = true;
+        clientId = data.oidc.value.immich;
+        clientSecret._secret = config.sops.secrets."immich/oidc".path;
+        issuerUrl = "https://id.ny4.dev/.well-known/openid-configuration";
+      };
+      passwordLogin = {
+        enabled = false;
+      };
+      server = {
+        externalDomain = "https://immich.ny4.dev";
+      };
+    };
   };
 
-  sops.secrets."immich/config" = {
-    owner = config.services.immich.user;
-    restartUnits = [
-      "immich-server.service"
-      "immich-machine-learning.service"
-    ];
-  };
+  sops.secrets."immich/oidc".restartUnits = [
+    "immich-server.service"
+    "immich-machine-learning.service"
+  ];
 
   # Immich needs to download modules from Hugging Face, which is blocked in Mainland China.
   systemd.services.immich-machine-learning = {
