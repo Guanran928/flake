@@ -167,7 +167,7 @@
       name = "applications/${x}.desktop";
       value.text = /* ini */ ''
         [Desktop Entry]
-        Hidden=true
+        NoDisplay=true
       '';
     })
     |> lib.listToAttrs;
