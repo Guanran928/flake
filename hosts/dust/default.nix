@@ -43,8 +43,6 @@
     u2fAuth = false;
   };
 
-  environment.plasma6.excludePackages = [ pkgs.kdePackages.kwin-x11 ];
-
   sops = {
     age.keyFile = "/persist/home/guanranwang/.config/sops/age/keys.txt";
     defaultSopsFile = ./secrets.yaml;
